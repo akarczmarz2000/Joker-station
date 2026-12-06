@@ -107,9 +107,32 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/fore)
+"aam" = (
+/turf/closed/wall,
+/area/station/maintenance/department/medical/central)
 "aap" = (
 /turf/closed/mineral/random/low_chance,
 /area/space/nearstation)
+"aaq" = (
+/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/obj/structure/closet/secure_closet/medical2,
+/obj/machinery/airalarm/directional/west,
+/obj/effect/turf_decal/tile/blue{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/showroomfloor,
+/area/station/medical/surgery/theatre)
+"aas" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/hallway/primary/port)
 "aat" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -130,6 +153,38 @@
 /obj/machinery/duct,
 /turf/open/floor/iron/dark,
 /area/station/security/execution/transfer)
+"aau" = (
+/obj/machinery/status_display/evac/directional/west,
+/obj/effect/turf_decal/tile/yellow/half/contrasted{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/iron,
+/area/station/hallway/primary/port)
+"aav" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/blue/anticorner/contrasted{
+	dir = 1
+	},
+/obj/machinery/duct,
+/obj/structure/cable,
+/turf/open/floor/iron/showroomfloor,
+/area/station/medical/surgery/theatre)
 "aaw" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -143,6 +198,20 @@
 	},
 /turf/open/floor/engine,
 /area/station/ai/satellite/chamber)
+"aaz" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/airlock/access/all/medical/general,
+/obj/structure/plasticflaps/kitchen,
+/obj/machinery/door/airlock/medical{
+	name = "Medical Cold Room"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer1,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/medical/coldroom)
 "aaA" = (
 /obj/machinery/door/window/right/directional/north{
 	name = "Ordnance Freezer Chamber Access";
@@ -157,6 +226,42 @@
 /obj/effect/landmark/carpspawn,
 /turf/open/space/basic,
 /area/space)
+"aaE" = (
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/iron,
+/area/station/hallway/primary/port)
+"aaF" = (
+/obj/effect/turf_decal/siding/blue{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment,
+/obj/effect/turf_decal/tile/blue,
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 4
+	},
+/obj/machinery/duct,
+/turf/open/floor/iron/showroomfloor,
+/area/station/medical/medbay/central)
+"aaH" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/airlock/command{
+	name = "Chief Medical Officer's Office"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/airlock/access/all/medical/cmo,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/medical/storage)
 "aaI" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
@@ -164,20 +269,129 @@
 /obj/structure/cable,
 /turf/open/floor/engine,
 /area/station/ai/satellite/chamber)
+"aaJ" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "cmoprivacy";
+	name = "Office Privacy Shutters"
+	},
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/medical/storage)
+"aaK" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/medical/storage)
+"aaM" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/disposalpipe/segment{
+	dir = 10
+	},
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/blue{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/blue/anticorner/contrasted{
+	dir = 1
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/showroomfloor,
+/area/station/command/heads_quarters/cmo)
+"aaN" = (
+/obj/structure/table/glass,
+/obj/item/stack/package_wrap,
+/obj/item/hand_labeler,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/item/radio/intercom/directional/west,
+/obj/item/wrench/medical,
+/obj/effect/turf_decal/tile/neutral/half/contrasted,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/cmo)
 "aaO" = (
 /obj/structure/flora/grass/jungle/a/style_random,
 /turf/open/misc/asteroid,
 /area/space/nearstation)
+"aaP" = (
+/obj/structure/cable,
+/turf/closed/wall/r_wall,
+/area/station/maintenance/port/fore)
 "aaQ" = (
 /obj/structure/lattice,
 /obj/structure/grille/broken,
 /turf/open/space/basic,
 /area/space/nearstation)
+"aaR" = (
+/obj/structure/cable,
+/turf/closed/wall/r_wall/rust,
+/area/station/command/heads_quarters/cmo)
 "aaT" = (
 /obj/effect/landmark/start/assistant,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron,
 /area/station/hallway/primary/starboard)
+"aaU" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/door/airlock/grunge{
+	name = "Morgue"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/medical/morgue,
+/obj/structure/cable,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/medical/morgue)
+"aaV" = (
+/obj/structure/cable,
+/turf/closed/wall/rust,
+/area/station/medical/morgue)
+"aaY" = (
+/obj/structure/bodycontainer/morgue,
+/obj/effect/turf_decal/bot_white,
+/obj/machinery/light/small/directional/west,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/medical/morgue)
+"aaZ" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/maintenance/port/greater)
+"aba" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/medical/paramedic)
+"abb" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/medical/coldroom)
+"abc" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/security/checkpoint/medical)
+"abd" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "cmoprivacy";
+	name = "Office Privacy Shutters"
+	},
+/obj/machinery/anomaly_shield_generator,
+/turf/open/floor/plating,
+/area/station/command/heads_quarters/cmo)
+"abe" = (
+/obj/structure/cable,
+/turf/closed/wall/r_wall,
+/area/station/command/heads_quarters/cmo)
+"abf" = (
+/obj/effect/spawner/structure/window,
+/obj/machinery/anomaly_shield_generator,
+/turf/open/floor/plating,
+/area/station/medical/cryo)
 "abg" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/effect/decal/cleanable/blood/old,
@@ -185,6 +399,10 @@
 	luminosity = 2
 	},
 /area/station/ai/satellite/chamber)
+"abh" = (
+/obj/structure/cable,
+/turf/closed/wall,
+/area/station/medical/morgue)
 "abj" = (
 /obj/structure/table,
 /obj/item/storage/medkit/regular,
@@ -5299,9 +5517,6 @@
 /obj/machinery/light/floor,
 /turf/open/floor/iron/showroomfloor,
 /area/station/science/lobby)
-"bKc" = (
-/turf/closed/wall,
-/area/station/maintenance/department/medical/central)
 "bKl" = (
 /obj/machinery/door/airlock/virology{
 	name = "Virology Isolation B"
@@ -7119,16 +7334,6 @@
 /obj/structure/grille,
 /turf/open/misc/asteroid/airless,
 /area/space/nearstation)
-"cnn" = (
-/obj/machinery/status_display/evac/directional/west,
-/obj/effect/turf_decal/tile/yellow/half/contrasted{
-	dir = 8
-	},
-/obj/effect/turf_decal/tile/neutral{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/port)
 "cnq" = (
 /obj/effect/turf_decal/bot,
 /turf/open/floor/plating,
@@ -14827,26 +15032,6 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/medical/morgue)
-"eSu" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue/anticorner/contrasted{
-	dir = 1
-	},
-/obj/machinery/duct,
-/turf/open/floor/iron/showroomfloor,
-/area/station/medical/surgery/theatre)
 "eSB" = (
 /obj/structure/sign/warning/biohazard/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -27454,18 +27639,6 @@
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/station/maintenance/fore)
-"iGI" = (
-/obj/machinery/door/firedoor,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/machinery/door/airlock/command{
-	name = "Chief Medical Officer's Office"
-	},
-/obj/structure/disposalpipe/segment,
-/obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/all/medical/cmo,
-/turf/open/floor/iron/dark,
-/area/station/medical/storage)
 "iGK" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/effect/turf_decal/siding/purple/corner{
@@ -28081,21 +28254,6 @@
 /obj/effect/turf_decal/tile/red/opposingcorners,
 /turf/open/floor/iron/showroomfloor,
 /area/station/service/bar/atrium)
-"iRJ" = (
-/obj/effect/turf_decal/bot,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
-/obj/structure/closet/secure_closet/medical2,
-/obj/machinery/airalarm/directional/west,
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 8
-	},
-/turf/open/floor/iron/showroomfloor,
-/area/station/medical/surgery/theatre)
 "iRR" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -29177,18 +29335,6 @@
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/station/maintenance/port/greater)
-"jfK" = (
-/obj/structure/table/glass,
-/obj/item/stack/package_wrap,
-/obj/item/hand_labeler,
-/obj/item/reagent_containers/spray/cleaner,
-/obj/structure/cable,
-/obj/machinery/power/apc/auto_name/directional/north,
-/obj/item/radio/intercom/directional/west,
-/obj/item/wrench/medical,
-/obj/effect/turf_decal/tile/neutral/half/contrasted,
-/turf/open/floor/iron/dark,
-/area/station/command/heads_quarters/cmo)
 "jfV" = (
 /obj/structure/closet/secure_closet/captains,
 /obj/effect/turf_decal/bot,
@@ -32696,10 +32842,6 @@
 	},
 /turf/open/floor/iron/showroomfloor,
 /area/station/science/server)
-"kkV" = (
-/obj/effect/spawner/structure/window,
-/turf/open/floor/plating,
-/area/station/medical/cryo)
 "klm" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -38710,14 +38852,6 @@
 "mfh" = (
 /turf/closed/wall/r_wall,
 /area/station/science/ordnance/office)
-"mfs" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "cmoprivacy";
-	name = "Office Privacy Shutters"
-	},
-/turf/open/floor/plating,
-/area/station/medical/storage)
 "mfD" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -40799,19 +40933,6 @@
 	},
 /turf/open/floor/iron/showroomfloor,
 /area/station/science/xenobiology)
-"mPM" = (
-/obj/machinery/door/firedoor,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/effect/mapping_helpers/airlock/access/all/medical/general,
-/obj/structure/plasticflaps/kitchen,
-/obj/machinery/door/airlock/medical{
-	name = "Medical Cold Room"
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer1,
-/turf/open/floor/iron/dark,
-/area/station/medical/coldroom)
 "mPP" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -41849,19 +41970,6 @@
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/abandoned_warehouse)
-"ngB" = (
-/obj/effect/turf_decal/siding/blue{
-	dir = 4
-	},
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/tile/blue,
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 4
-	},
-/obj/machinery/duct,
-/turf/open/floor/iron/showroomfloor,
-/area/station/medical/medbay/central)
 "ngF" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/burnt_floor,
@@ -42379,17 +42487,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/security/office)
-"nqm" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/door/airlock/grunge{
-	name = "Morgue"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/medical/morgue,
-/obj/structure/cable,
-/turf/open/floor/iron/dark,
-/area/station/medical/morgue)
 "nqo" = (
 /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
@@ -50738,16 +50835,6 @@
 	},
 /turf/open/floor/carpet/red,
 /area/station/service/chapel)
-"qbJ" = (
-/obj/structure/sign/departments/medbay/alt/directional/west,
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 8
-	},
-/obj/effect/turf_decal/tile/neutral{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/port)
 "qbK" = (
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
@@ -58775,20 +58862,6 @@
 /obj/structure/cable,
 /turf/open/floor/grass,
 /area/station/security/prison/garden)
-"sBO" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/disposalpipe/segment{
-	dir = 10
-	},
-/obj/structure/cable,
-/obj/effect/turf_decal/tile/blue{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue/anticorner/contrasted{
-	dir = 1
-	},
-/turf/open/floor/iron/showroomfloor,
-/area/station/command/heads_quarters/cmo)
 "sCa" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/public/glass{
@@ -68841,15 +68914,6 @@
 "vJc" = (
 /turf/closed/wall/r_wall,
 /area/station/science/xenobiology)
-"vJg" = (
-/obj/structure/bodycontainer/morgue,
-/obj/effect/turf_decal/bot_white,
-/obj/machinery/light/small/directional/west,
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/station/medical/morgue)
 "vJh" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -75832,9 +75896,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/medical)
-"xNc" = (
-/turf/closed/wall/r_wall/rust,
-/area/station/command/heads_quarters/cmo)
 "xNe" = (
 /turf/closed/wall,
 /area/station/cargo/sorting)
@@ -94696,7 +94757,7 @@ eUs
 vRU
 vRN
 gNq
-pyr
+abb
 xau
 kHw
 myd
@@ -94940,9 +95001,9 @@ sbB
 qWC
 qOT
 lcF
-eWP
-jfK
-sBO
+aaP
+aaN
+aaM
 bjN
 aWF
 pDY
@@ -94953,7 +95014,7 @@ igg
 fne
 ayc
 pKf
-mPM
+aaz
 kHw
 oMJ
 tEt
@@ -95197,13 +95258,13 @@ eUN
 ikr
 psv
 eUN
-xNc
+aaR
 wsg
 dfW
 tXR
 tWd
 xST
-iGI
+aaH
 thG
 taW
 ktA
@@ -95454,13 +95515,13 @@ gaN
 noO
 xfZ
 oWp
-xxk
+abe
 buJ
 kAR
 gbB
 ghX
 fSK
-mfs
+aaJ
 vpD
 eDu
 wcC
@@ -95472,9 +95533,9 @@ mMa
 bBe
 pyr
 cDJ
-eSu
-iRJ
-vjh
+aav
+aaq
+aaZ
 nVj
 iCb
 nEf
@@ -95717,7 +95778,7 @@ khj
 pYZ
 aTg
 lUM
-qGK
+aaK
 tOR
 pXf
 con
@@ -95974,7 +96035,7 @@ hEI
 kzC
 wKa
 tZc
-qGK
+aaK
 jop
 jop
 qGK
@@ -96230,7 +96291,7 @@ mrl
 ivh
 mrl
 ivh
-tZc
+abd
 eQb
 jBO
 hHg
@@ -97519,7 +97580,7 @@ lQK
 dea
 tpy
 ssg
-ngB
+aaF
 bBn
 qrS
 cdd
@@ -97766,7 +97827,7 @@ srQ
 jNx
 gGK
 tGM
-kkV
+abf
 ugq
 iCV
 ewa
@@ -97775,7 +97836,7 @@ kCZ
 gZu
 mEt
 kRu
-rFt
+abc
 sSJ
 lAu
 sSJ
@@ -98020,7 +98081,7 @@ kTr
 bsy
 dkh
 dkh
-jUU
+aaV
 dkh
 jUU
 dkh
@@ -98277,7 +98338,7 @@ mCk
 ocS
 qLB
 phH
-vJg
+aaY
 tqv
 pri
 eMB
@@ -100077,9 +100138,9 @@ fVJ
 uGc
 bMe
 uJL
-dkh
-jUU
-nqm
+abh
+aaV
+aaU
 dkh
 dkh
 uVJ
@@ -100099,12 +100160,12 @@ ofg
 cRW
 yaH
 cRW
-xvW
+aba
 xvW
 chj
 xvW
 xvW
-bKc
+aam
 lCz
 ryK
 esq
@@ -100349,14 +100410,14 @@ tWe
 sCa
 hdo
 qic
-jQE
+aas
 bDj
 gFY
 jQE
 dSG
 oIg
 nHT
-jQE
+aas
 ivm
 idQ
 wzA
@@ -100606,14 +100667,14 @@ tsg
 imM
 nbU
 kTJ
-qbJ
+aaE
 ewW
 kLo
 cAU
 kLo
 hkI
 vuy
-cnn
+aau
 eJE
 mWq
 qox

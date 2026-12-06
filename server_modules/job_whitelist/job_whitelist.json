@@ -2,13 +2,13 @@
 {
   "Captain": ["ajokerxd", "lordvonsepheron"],
   "Head of Personnel": ["sparkykun", "kaytee", "lordvonsepheron"],
-  "Research Director": ["malicidus", "lordvonsepheron"],
+  "Research Director": ["malicidus", "lordvonsepheron", "firnar"],
   "Chief Engineer": ["malicidus", "mikaelkhristov", "lordvonsepheron"],
   "Chief Medical Officer": ["jinxie6", "mikaelkhristov", "lordvonsepheron"],
   "Head of Security": ["sparkykun", "lordvonsepheron"],
   "Quartermaster": ["lordvonsepheron"],
   "AI": ["timmylegit", "lordvonsepheron", "ajokerxd"],
-  "Cyborg": ["sparkykun", "lordvonsepheron"],
+  "Cyborg": ["sparkykun", "kittycatmadness", "lordvonsepheron", "ajokerxd"],
   "Clown": ["lordvonsepheron"],
   "Mime": ["lordvonsepheron"]
 }

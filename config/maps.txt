@@ -17,13 +17,13 @@ endmap
 
 # Production-level maps.
 
-map alphastation
-	votable
-endmap
-
 map betastation
 	votable
 	default
+endmap
+
+map alphastation
+	votable
 endmap
 
 # map deltastation
