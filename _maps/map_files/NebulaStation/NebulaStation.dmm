@@ -8327,11 +8327,11 @@
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
 "bnF" = (
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = 3
 	},
-/obj/item/tank/internals/anesthetic,
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = -3
 	},
 /obj/structure/rack,
@@ -69866,7 +69866,7 @@
 /obj/item/clothing/glasses/cold,
 /obj/item/wrench/medical,
 /obj/item/food/popsicle/creamsicle_berry,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/machinery/light/small/directional/south,
 /obj/effect/turf_decal/weather/snow,
 /obj/machinery/airalarm/directional/south,
@@ -147974,7 +147974,7 @@
 	pixel_x = 4;
 	pixel_y = -1
 	},
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = 2
 	},
 /obj/item/storage/toolbox/mechanical,
@@ -155333,7 +155333,7 @@
 /obj/structure/rack,
 /obj/item/storage/box/bodybags,
 /obj/item/clothing/gloves/latex,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/healthanalyzer,
 /obj/item/clothing/mask/surgical,
 /obj/machinery/light_switch/directional/south,

@@ -70,6 +70,7 @@ export function getRoutedComponent(name: string) {
     (name: string) => `./${name}.jsx`,
     (name: string) => `./${name}/index.tsx`,
     (name: string) => `./${name}/index.jsx`,
+    (name: string) => `./server_tgui/${name}.tsx`,
   ];
 
   let esModule;

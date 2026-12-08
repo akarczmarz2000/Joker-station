@@ -26,10 +26,10 @@
 
 /obj/structure/closet/secure_closet/medical2/PopulateContents()
 	..()
-	for(var/i in 1 to 3)
-		new /obj/item/tank/internals/anesthetic(src)
-	for(var/i in 1 to 3)
-		new /obj/item/clothing/mask/breath/muzzle(src)
+	new /obj/item/tank/internals/anesthetic/nitrous_oxide(src)
+	new /obj/item/clothing/mask/breath/muzzle(src)
+	new /obj/item/organ/et_tube(src)
+	new /obj/item/tank/internals/oxygen(src)
 
 /obj/structure/closet/secure_closet/medical3
 	name = "medical doctor's locker"

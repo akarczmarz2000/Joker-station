@@ -15764,7 +15764,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/structure/rack,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/effect/spawner/random/maintenance,
 /turf/open/floor/plating,
 /area/station/medical/abandoned)
@@ -18279,7 +18279,7 @@
 	pixel_x = 4;
 	pixel_y = -1
 	},
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = 2
 	},
 /obj/item/storage/toolbox/mechanical,
@@ -26326,7 +26326,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/structure/window/spawner/directional/west,
 /obj/structure/window/spawner/directional/north,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/clothing/mask/breath/muzzle,
 /turf/open/floor/iron/white,
 /area/station/science/robotics/lab)
@@ -41412,7 +41412,7 @@
 /area/station/science/server)
 "ohW" = (
 /obj/structure/rack,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/clothing/mask/gas,
 /obj/effect/turf_decal/tile/green/fourcorners,
 /turf/open/floor/iron/showroomfloor,
@@ -58911,11 +58911,11 @@
 /area/station/science/research)
 "ucf" = (
 /obj/structure/table/reinforced,
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = 3
 	},
-/obj/item/tank/internals/anesthetic,
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = -3
 	},
 /obj/effect/turf_decal/tile/blue/fourcorners,

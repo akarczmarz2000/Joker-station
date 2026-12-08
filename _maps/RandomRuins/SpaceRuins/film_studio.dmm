@@ -2489,7 +2489,7 @@
 "QH" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/north,
 /obj/structure/rack,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/clothing/mask/breath/medical,
 /turf/open/floor/iron/white/textured,
 /area/ruin/space/has_grav/film_studio/starboard)

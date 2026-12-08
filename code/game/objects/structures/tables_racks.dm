@@ -1190,8 +1190,15 @@
 /obj/structure/table/optable/wrench_act(mob/living/user, obj/item/tool)
 	if (!air_tank)
 		return NONE
+	// Joker-station: fixed anaesthetic supply connections are removed through their machine.
+	if (istype(air_tank, /obj/item/tank/anaesthetic_supply))
+		balloon_alert(user, "disconnect at anaesthetic machine!")
+		return ITEM_INTERACT_BLOCKING
+	var/obj/item/tank/original_tank = air_tank
 	balloon_alert(user, "detaching the tank...")
 	if (!tool.use_tool(src, user, 3 SECONDS))
+		return ITEM_INTERACT_BLOCKING
+	if (air_tank != original_tank || QDELETED(original_tank))
 		return ITEM_INTERACT_BLOCKING
 	air_tank.forceMove(drop_location())
 	tool.play_tool_sound(src, 50)

@@ -3164,7 +3164,7 @@
 /turf/open/floor/wood,
 /area/virtual_domain)
 "Nc" = (
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_y = 4
 	},
 /obj/item/stack/medical/bone_gel{

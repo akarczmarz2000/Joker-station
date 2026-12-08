@@ -58,7 +58,7 @@
 /*
  * Anesthetic
  */
-/obj/item/tank/internals/anesthetic
+/obj/item/tank/internals/anesthetic/nitrous_oxide
 	name = "anesthetic tank"
 	desc = "A tank with an N2O/O2 gas mix."
 	icon_state = "anesthetic"
@@ -66,21 +66,21 @@
 	tank_holder_icon_state = "holder_anesthetic"
 	force = 10
 
-/obj/item/tank/internals/anesthetic/populate_gas()
+/obj/item/tank/internals/anesthetic/nitrous_oxide/populate_gas()
 	air_contents.set_gas(/datum/gas/oxygen, (3*ONE_ATMOSPHERE)*volume/(R_IDEAL_GAS_EQUATION*T20C) * O2STANDARD)
 	air_contents.set_gas(/datum/gas/nitrous_oxide, (3*ONE_ATMOSPHERE)*volume/(R_IDEAL_GAS_EQUATION*T20C) * N2STANDARD)
 
 
-/obj/item/tank/internals/anesthetic/examine(mob/user)
+/obj/item/tank/internals/anesthetic/nitrous_oxide/examine(mob/user)
 	. = ..()
 	. += span_notice("A warning is etched into [src]...")
 	. += span_warning("There is no process in the body that uses N2O, so patients will exhale the N2O... exposing you to it. Make sure to work in a well-ventilated space to avoid sleepy mishaps.")
 
-/obj/item/tank/internals/anesthetic/pure
+/obj/item/tank/internals/anesthetic/nitrous_oxide/pure
 	desc = "A tank with pure N2O. There is a warning sticker crudely slapped onto the tank."
 	icon_state = "anesthetic_warning"
 
-/obj/item/tank/internals/anesthetic/pure/populate_gas()
+/obj/item/tank/internals/anesthetic/nitrous_oxide/pure/populate_gas()
 	air_contents.adjust_gas(/datum/gas/nitrous_oxide, (10*ONE_ATMOSPHERE)*volume/(R_IDEAL_GAS_EQUATION*T20C))
 
 /*

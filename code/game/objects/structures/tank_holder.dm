@@ -125,7 +125,7 @@
 
 /obj/structure/tank_holder/anesthetic
 	icon_state = "holder_anesthetic"
-	tank = /obj/item/tank/internals/anesthetic
+	tank = /obj/item/tank/internals/anesthetic/nitrous_oxide
 
 /obj/structure/tank_holder/oxygen/yellow
 	icon_state = "holder_oxygen_f"

@@ -208,6 +208,7 @@ export const DmTarget = new Juke.Target({
   inputs: [
     '_maps/map_files/generic/**',
     'maps/**/*.dm',
+    'server_modules/**',
     'code/**',
     'html/**',
     'icons/**',

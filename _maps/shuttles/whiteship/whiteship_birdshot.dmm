@@ -1035,7 +1035,7 @@
 /area/shuttle/abandoned/bridge)
 "Ht" = (
 /obj/structure/rack,
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = -3
 	},
 /obj/item/stack/medical/wrap/sticky_tape/surgical,

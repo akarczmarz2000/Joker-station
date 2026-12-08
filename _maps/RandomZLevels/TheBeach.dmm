@@ -2383,7 +2383,7 @@
 /turf/open/misc/beach/sand,
 /area/awaymission/beach)
 "Ej" = (
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_y = 4
 	},
 /obj/item/stack/medical/bone_gel{

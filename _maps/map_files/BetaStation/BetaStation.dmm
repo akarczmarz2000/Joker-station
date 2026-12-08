@@ -125,6 +125,13 @@
 /obj/item/reagent_containers/cup/beaker/cryoxadone,
 /turf/open/floor/iron/showroomfloor,
 /area/station/medical/cryo)
+"aao" = (
+/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/station/medical/surgery/theatre)
 "aap" = (
 /turf/closed/mineral/random/low_chance,
 /area/space/nearstation)
@@ -141,6 +148,11 @@
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 8
 	},
+/obj/structure/cable,
+/turf/open/floor/iron/showroomfloor,
+/area/station/medical/surgery/theatre)
+"aar" = (
+/obj/machinery/holopad,
 /obj/structure/cable,
 /turf/open/floor/iron/showroomfloor,
 /area/station/medical/surgery/theatre)
@@ -207,6 +219,11 @@
 /obj/structure/cable/multilayer/connected,
 /turf/open/floor/engine,
 /area/station/ai/satellite/chamber)
+"aax" = (
+/obj/effect/spawner/surgery_tray/full,
+/obj/structure/table,
+/turf/open/floor/iron/showroomfloor,
+/area/station/medical/surgery/theatre)
 "aay" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -241,6 +258,12 @@
 /obj/effect/landmark/carpspawn,
 /turf/open/space/basic,
 /area/space)
+"aaC" = (
+/obj/effect/turf_decal/tile/neutral/half/contrasted,
+/obj/machinery/light/cold/directional/north,
+/obj/machinery/anaesthetic_machine,
+/turf/open/floor/iron/dark,
+/area/station/medical/surgery/theatre)
 "aaE" = (
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 8
@@ -34227,11 +34250,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/hidden/layer4,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
-"kJH" = (
-/obj/effect/turf_decal/bot,
-/obj/machinery/holopad,
-/turf/open/floor/iron/showroomfloor,
-/area/station/medical/surgery/theatre)
 "kJK" = (
 /obj/effect/landmark/secequipment,
 /obj/effect/turf_decal/bot,
@@ -54598,9 +54616,6 @@
 "rnG" = (
 /turf/closed/wall/r_wall,
 /area/station/hallway/secondary/service)
-"rnJ" = (
-/turf/open/floor/iron/showroomfloor,
-/area/station/medical/surgery/theatre)
 "rnW" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -58258,15 +58273,6 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
-"srx" = (
-/obj/effect/turf_decal/bot,
-/obj/structure/table/optable,
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 1
-	},
-/obj/structure/cable,
-/turf/open/floor/iron/dark,
-/area/station/medical/surgery/theatre)
 "srA" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/stripes/line{
@@ -59881,13 +59887,6 @@
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/station/science/ordnance)
-"sRH" = (
-/obj/effect/turf_decal/tile/neutral/half/contrasted,
-/obj/structure/table,
-/obj/item/surgery_tray/full,
-/obj/machinery/light/cold/directional/north,
-/turf/open/floor/iron/dark,
-/area/station/medical/surgery/theatre)
 "sRZ" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -75762,15 +75761,6 @@
 "xKX" = (
 /turf/closed/wall,
 /area/station/cargo/bitrunning/den)
-"xLd" = (
-/obj/effect/turf_decal/bot,
-/obj/effect/turf_decal/tile/neutral/half/contrasted{
-	dir = 1
-	},
-/obj/structure/table,
-/obj/effect/spawner/surgery_tray/full,
-/turf/open/floor/iron/dark,
-/area/station/medical/surgery/theatre)
 "xLg" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
@@ -96047,10 +96037,10 @@ nBZ
 gbd
 whX
 sJM
-sRH
+aaC
 cdD
-rnJ
-xLd
+aar
+aao
 lBE
 nWW
 bJo
@@ -96306,8 +96296,8 @@ hjh
 sJM
 qTY
 pwF
-kJH
-srx
+aax
+aao
 lBE
 mtr
 ecF

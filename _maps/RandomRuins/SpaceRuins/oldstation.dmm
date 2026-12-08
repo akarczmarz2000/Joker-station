@@ -5185,12 +5185,12 @@
 /obj/item/retractor,
 /obj/item/surgical_drapes,
 /obj/machinery/light/small/broken/directional/west,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/clothing/mask/breath/medical,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted{
 	dir = 8
 	},
-/obj/item/tank/internals/anesthetic/pure,
+/obj/item/tank/internals/anesthetic/nitrous_oxide/pure,
 /turf/open/floor/iron/airless,
 /area/ruin/space/ancientstation/beta/medbay)
 "CA" = (

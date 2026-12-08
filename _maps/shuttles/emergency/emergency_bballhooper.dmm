@@ -405,7 +405,7 @@
 "xA" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/table,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/clothing/mask/breath/medical{
 	pixel_x = 5;
 	pixel_y = 2

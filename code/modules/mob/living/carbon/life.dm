@@ -125,6 +125,9 @@
 			breathing_loop.start()
 
 	if(breath)
+		// JOKER-STATION: allow the ET tube to collect exhaled gas.
+		SEND_SIGNAL(src, "joker_carbon_post_breathe", breath)
+		// END JOKER-STATION.
 		loc.assume_air(breath)
 
 /mob/living/carbon/proc/has_smoke_protection()

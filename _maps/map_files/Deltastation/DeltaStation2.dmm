@@ -21677,11 +21677,11 @@
 /area/space/nearstation)
 "frN" = (
 /obj/structure/table/reinforced,
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = 3
 	},
-/obj/item/tank/internals/anesthetic,
-/obj/item/tank/internals/anesthetic{
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
+/obj/item/tank/internals/anesthetic/nitrous_oxide{
 	pixel_x = -3
 	},
 /obj/structure/window/reinforced/spawner/directional/west,

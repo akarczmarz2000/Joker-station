@@ -60483,7 +60483,7 @@
 /area/station/maintenance/starboard/aft)
 "qdd" = (
 /obj/machinery/power/apc/auto_name/directional/east,
-/obj/item/tank/internals/anesthetic,
+/obj/item/tank/internals/anesthetic/nitrous_oxide,
 /obj/item/clothing/mask/breath/medical{
 	pixel_y = -3
 	},
