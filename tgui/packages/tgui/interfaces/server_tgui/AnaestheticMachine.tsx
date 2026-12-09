@@ -3,10 +3,10 @@ import {
   Button,
   NumberInput,
   LabeledList,
-  NoticeBox,
   Section,
   Stack,
 } from 'tgui-core/components';
+import { useState } from 'react';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
@@ -64,217 +64,99 @@ type Data = {
   flushPending: BooleanLike;
   flushStatus: string;
   flushBlockReason?: string;
+  sample_valid?: BooleanLike;
+  consciousness?: string;
+  mac?: number;
+  inspired_n2o?: number;
+  inspired_o2?: number;
+  expired_n2o?: number;
+  expired_o2?: number;
+  expired_co2?: number;
+  respiratory_rate?: number;
 };
+
+const pressure = (value?: number) => value == null ? '-' : `${value.toFixed(1)} kPa`;
+const quantity = (value?: number) => value == null ? '-' : `${value.toFixed(3)} mol`;
+const mixture = (gases?: Gas[]) => gases?.length ? gases.map(g => `${g.name} ${g.percent.toFixed(1)}%`).join(' · ') : 'Empty';
 
 export const AnaestheticMachine = () => {
   const { act, data } = useBackend<Data>();
-  const { cylinders = [], installedCount = 0, mixerOn, mixerStatus,
-    reservoirPressure = 0, reservoirTarget = 200, composition = [] } = data;
-  const totalWeight = cylinders.reduce((sum, cylinder) => sum + (cylinder.weight ?? 0), 0);
-
+  const [details, setDetails] = useState(false);
+  const [expanded, setExpanded] = useState<number | null>(null);
+  const cylinders = data.cylinders ?? [];
+  const totalWeight = cylinders.reduce((sum, c) => sum + (c.weight ?? 0), 0);
+  const valid = !!data.patientConnected && !!data.sample_valid;
   return (
-    <Window title="Anaesthetic Machine" width={1000} height={850}>
+    <Window title="Anaesthetic Machine" width={900} height={720}>
       <Window.Content scrollable>
-        <Button icon="sliders" onClick={() => act('advanced')}>Anaesthetist Mode</Button>
+        <Section title="Patient monitor" buttons={<Button icon="sliders" onClick={() => act('advanced')}>Anaesthetist Mode</Button>}>
+          <Stack align="center">
+            <Stack.Item grow={1}><Box color="label">MAC</Box><Box fontSize="28px" bold>{valid ? data.mac?.toFixed(2) ?? '-' : '-'}</Box></Stack.Item>
+            <Stack.Item grow={1}><Box color="label">Patient</Box><Box bold>{data.patientName || 'None'}</Box><Box>{data.patientConnected ? data.consciousness || '-' : 'Not connected'}</Box></Stack.Item>
+            <Stack.Item grow={1}><Box color="label">Respiratory rate</Box><Box bold>{valid && data.respiratory_rate != null ? `${data.respiratory_rate.toFixed(1)} /min` : '-'}</Box></Stack.Item>
+          </Stack>
+          <Stack mt={1}>
+            <Stack.Item grow={1}><Box color="label">Inspired N₂O / O₂</Box>{valid ? `${pressure(data.inspired_n2o)} / ${pressure(data.inspired_o2)}` : '-'}</Stack.Item>
+            <Stack.Item grow={1}><Box color="label">Expired N₂O / O₂ / CO₂</Box>{valid ? `${pressure(data.expired_n2o)} / ${pressure(data.expired_o2)} / ${pressure(data.expired_co2)}` : '-'}</Stack.Item>
+          </Stack>
+          {!!data.patientConnected && !valid && <Box color="label">Awaiting breath measurement.</Box>}
+        </Section>
         <Stack align="start">
-          <Stack.Item basis="43%" grow={0} shrink={0}>
-            <Section
-              title="Gas Cylinders"
-              buttons={
-                <Box color="label">
-                  {installedCount} / 4 installed
-                </Box>
-              }
-            >
-              {cylinders.map((cylinder) => (
-                <Section
-                  key={cylinder.slot}
-                  title={`Cylinder ${cylinder.slot}`}
-                  buttons={
-                    <Button
-                      icon="eject"
-                      disabled={!cylinder.occupied}
-                      onClick={() =>
-                        act('eject', {
-                          slot: cylinder.slot,
-                        })
-                      }
-                    >
-                      Eject
-                    </Button>
-                  }
-                >
-                  <LabeledList>
-                    <LabeledList.Item label="Cylinder">
-                      {cylinder.occupied ? (
-                        cylinder.name
-                      ) : (
-                        <Box color="label">Empty slot</Box>
-                      )}
-                    </LabeledList.Item>
-
-                    <LabeledList.Item label="Pressure">
-                      {cylinder.occupied ? (
-                        <Box
-                          color={
-                            cylinder.pressure > 0
-                              ? 'good'
-                              : 'bad'
-                          }
-                        >
-                          {(cylinder.pressure ?? 0).toFixed(1)} kPa
-                        </Box>
-                      ) : (
-                        '—'
-                      )}
-                    </LabeledList.Item>
-                    {!!cylinder.occupied && (
-                      <LabeledList.Item label="Contents">
-                        {cylinder.composition?.length ? cylinder.composition.map((gas) => (
-                          <Box key={gas.name}>{gas.name}: {gas.percent.toFixed(1)}%</Box>
-                        )) : 'Empty'}
-                      </LabeledList.Item>
-                    )}
-                    {!!cylinder.occupied && <LabeledList.Item label="Capacity">
-                      {cylinder.fullness === undefined || cylinder.fullness === null ? 'Unknown nominal capacity' : `${cylinder.fullness.toFixed(1)}% full / ${cylinder.nominalPressure} kPa nominal`}
-                      <Box color={cylinder.recoveryAvailable ? 'good' : 'label'}>{cylinder.recoveryAvailable ? `${cylinder.recoverySpace} mol recovery space` : 'Recovery unavailable'}</Box>
-                    </LabeledList.Item>}
-                    <LabeledList.Item label="Recovery filter">
-                      {cylinder.recoveryGas || 'Unassigned'} — {(cylinder.recoveryPressure ?? 0).toFixed(1)} kPa
-                      {cylinder.recoveryComposition?.map((gas) => (
-                        <Box key={gas.name}>{gas.name}: {gas.moles.toFixed(3)} mol</Box>
-                      ))}
-                    </LabeledList.Item>
-                    <LabeledList.Item label="Contribution">
-                      {cylinder.occupied && !data.flushPending ? (
-                        <NumberInput
-                          animated
-                          value={cylinder.weight ?? 0}
-                          step={1}
-                          unit="parts"
-                          width="85px"
-                          minValue={0}
-                          maxValue={100}
-                          stepPixelSize={2}
-                          onChange={(value) =>
-                            act(`node${cylinder.slot}`, {
-                              concentration: value,
-                            })
-                          }
-                        />
-                      ) : (
-                        <Box inline>{cylinder.weight ?? 0}</Box>
-                      )}
-                      <Box inline ml={1}>
-                        {totalWeight ? (100 * (cylinder.weight ?? 0) / totalWeight).toFixed(1) : '0.0'}%
-                      </Box>
-                    </LabeledList.Item>
-                  </LabeledList>
+          <Stack.Item grow={1} basis={0}>
+            <Section title={`Gas cylinders (${data.installedCount ?? 0}/4)`}>
+              {cylinders.map(c => (
+                <Section key={c.slot} title={`${c.slot}. ${c.occupied ? c.name : 'Empty'}`} buttons={<><Button icon="info" selected={expanded === c.slot} onClick={() => setExpanded(expanded === c.slot ? null : c.slot)} /><Button icon="eject" disabled={!c.occupied} onClick={() => act('eject', { slot: c.slot })}>Eject</Button></>}>
+                  {!!c.occupied && <>
+                    <Stack align="center"><Stack.Item grow={1}>{pressure(c.pressure)}</Stack.Item><Stack.Item><NumberInput animated value={c.weight ?? 0} step={1} unit="parts" width="80px" minValue={0} maxValue={100} stepPixelSize={2} disabled={!!data.flushPending} onChange={value => act(`node${c.slot}`, { concentration: value })} /></Stack.Item><Stack.Item>{totalWeight ? (100 * (c.weight ?? 0) / totalWeight).toFixed(1) : '0.0'}%</Stack.Item></Stack>
+                    <Box color="label">{mixture(c.composition)}</Box>
+                  </>}
+                  {expanded === c.slot && <LabeledList>
+                    <LabeledList.Item label="Fill">{c.fullness == null ? 'Unknown' : `${c.fullness.toFixed(1)}% / ${pressure(c.nominalPressure)} rated`}</LabeledList.Item>
+                    <LabeledList.Item label="Recovery capacity">{c.recoveryAvailable ? quantity(c.recoverySpace) : 'Unavailable'}</LabeledList.Item>
+                    <LabeledList.Item label="Recovery filter">{c.recoveryGas || 'Unassigned'} · {pressure(c.recoveryPressure)}</LabeledList.Item>
+                    <LabeledList.Item label="Recovered gas">{c.recoveryComposition?.map(g => `${g.name}: ${quantity(g.moles)}`).join(' · ') || 'Empty'}</LabeledList.Item>
+                  </LabeledList>}
                 </Section>
               ))}
             </Section>
-
-            <NoticeBox>Insert a gas cylinder by clicking the machine while holding it.</NoticeBox>
+            <Section title="Mixing chamber" buttons={<Button disabled={!!data.flushPending} selected={!!data.mixerOn} onClick={() => act('toggle_mixer')}>{data.mixerOn ? 'Stop mixer' : 'Start mixer'}</Button>}>
+              <Box>{data.mixerStatus} · {pressure(data.reservoirPressure)} / {pressure(data.reservoirTarget)}</Box>
+              <Box>{mixture(data.composition)}</Box>
+            </Section>
           </Stack.Item>
           <Stack.Item grow={1} basis={0}>
-            <Section title="Mixer" buttons={
-              <Button disabled={!!data.flushPending} selected={!!mixerOn} onClick={() => act('toggle_mixer')}>
-                {mixerOn ? 'Stop mixer' : 'Start mixer'}
-              </Button>
-            }>
+            <Section title="Patient delivery" buttons={<Button icon={data.tableConnected ? 'unlink' : 'link'} onClick={() => act(data.tableConnected ? 'disconnect_table' : 'connect_table')}>{data.tableConnected ? 'Disconnect table' : 'Connect table'}</Button>}>
               <LabeledList>
-                <LabeledList.Item label="Status">{mixerStatus}</LabeledList.Item>
-                <LabeledList.Item label="Chamber capacity">{data.chamberVolume ?? 20} L / {data.chamberLimit ?? 400} kPa</LabeledList.Item>
-                <LabeledList.Item label="Operating target">{reservoirTarget} kPa</LabeledList.Item>
-                <LabeledList.Item label="Reservoir pressure">
-                  {(reservoirPressure ?? 0).toFixed(1)} / {reservoirTarget} kPa
-                </LabeledList.Item>
-                <LabeledList.Item label="Gas quantity">{(data.reservoirMoles ?? 0).toFixed(3)} mol</LabeledList.Item>
-                <LabeledList.Item label="Temperature">{(data.reservoirTemperature ?? 0).toFixed(1)} K</LabeledList.Item>
-                <LabeledList.Item label="Actual composition">
-                  {composition?.length ? composition.map((gas) => (
-                    <Box key={gas.name}>{gas.name}: {(gas.percent ?? 0).toFixed(1)}% ({(gas.moles ?? 0).toFixed(3)} mol)</Box>
-                  )) : 'Empty'}
-                </LabeledList.Item>
+                <LabeledList.Item label="Table">{data.tableConnected ? data.tableName : 'Not connected'}</LabeledList.Item>
+                <LabeledList.Item label="Breathing circuit">{data.patientConnected ? 'Connected' : 'Disconnected'}</LabeledList.Item>
+                <LabeledList.Item label="Airway">{data.etTube ? 'ET tube inserted' : 'No ET tube'} {!!data.etTube && <Button onClick={() => act('remove_et_tube')}>Remove</Button>}</LabeledList.Item>
+                <LabeledList.Item label="Set pressure"><NumberInput animated value={data.deliveryPressure ?? 101.3} minValue={0} maxValue={data.deliveryMax ?? 200} step={1} unit="kPa" width="90px" onChange={pressure => act('delivery_pressure', { pressure })} /></LabeledList.Item>
+                <LabeledList.Item label="Available pressure">{pressure(data.effectivePressure)}</LabeledList.Item>
               </LabeledList>
+              <Button fluid selected={!!data.deliveryOpen} disabled={!data.tableConnected || !!data.flushPending} onClick={() => act('toggle_delivery')}>{data.deliveryOpen ? 'Close delivery valve' : 'Open delivery valve'}</Button>
             </Section>
-            <Section title="Scrub and Recovery">
-              <LabeledList>
-                <LabeledList.Item label="Status">{data.scrubStatus}</LabeledList.Item>
-                <LabeledList.Item label="Chamber capacity">{data.scrubVolume ?? 30} L / {data.chamberLimit ?? 400} kPa</LabeledList.Item>
-                <LabeledList.Item label="Operating target">None — recovery only</LabeledList.Item>
-                <LabeledList.Item label="Intake pressure">{(data.scrubPressure ?? 0).toFixed(1)} / {data.chamberLimit ?? 400} kPa</LabeledList.Item>
-                <LabeledList.Item label="Bypass rate">{(data.bypassRate ?? 0).toFixed(2)} mol/cycle maximum</LabeledList.Item>
-                <LabeledList.Item label="Intake contents">
-                  {data.scrubComposition?.length ? data.scrubComposition.map((gas) => (
-                    <Box key={gas.name}>{gas.name}: {gas.moles.toFixed(3)} mol</Box>
-                  )) : 'Empty'}
-                </LabeledList.Item>
-              </LabeledList>
-              <NoticeBox>Unmatched gases exhaust into the surrounding atmosphere.</NoticeBox>
+            <Section title="Oxygen flush">
+              <Box>{data.flushStatus || 'Standby'}</Box>
+              {!!data.flushBlockReason && <Box color="label">{data.flushBlockReason}</Box>}
+              <Button fluid icon="wind" color="good" disabled={!!data.flushPending || !!data.flushBlockReason} onClick={() => act('oxygen_flush')}>Oxygen flush</Button>
+              {!!data.flushPending && <Button fluid color="bad" onClick={() => act('cancel_flush')}>Cancel flush (delivery closed)</Button>}
             </Section>
-            <Section title="Patient Delivery" buttons={
-              <Button icon={data.tableConnected ? 'unlink' : 'link'}
-                onClick={() => act(data.tableConnected ? 'disconnect_table' : 'connect_table')}>
-                {data.tableConnected ? 'Disconnect table' : 'Connect adjacent table'}
-              </Button>
-            }>
-              <LabeledList>
-                <LabeledList.Item label="Operating table">
-                  {data.tableConnected ? data.tableName : 'Not connected'}
-                </LabeledList.Item>
-                <LabeledList.Item label="Patient">
-                  {data.patientName || 'None'} — {data.patientConnected ? 'Internals connected' : 'Internals disconnected'}
-                </LabeledList.Item>
-                <LabeledList.Item label="Airway">
-                  {data.etTube ? 'ET tube inserted' : 'No ET tube'}
-                  {!!data.etTube && <Button ml={1} onClick={() => act('remove_et_tube')}>Remove ET tube</Button>}
-                </LabeledList.Item>
-                <LabeledList.Item label="Exhaled gas collected">{(data.exhaledCollected ?? 0).toFixed(3)} mol total</LabeledList.Item>
-                <LabeledList.Item label="Uncollected exhalation">{(data.exhaledOverflow ?? 0).toFixed(3)} mol total</LabeledList.Item>
-                <LabeledList.Item label="Delivery pressure">
-                  <NumberInput animated value={data.deliveryPressure ?? 101.3}
-                    minValue={0} maxValue={data.deliveryMax ?? 200} step={1}
-                    unit="kPa" width="85px"
-                    onChange={(pressure) => act('delivery_pressure', { pressure })} />
-                </LabeledList.Item>
-                <LabeledList.Item label="Available pressure">
-                  {(data.effectivePressure ?? 0).toFixed(1)} kPa
-                </LabeledList.Item>
-                <LabeledList.Item label="Delivered last cycle">
-                  {(data.deliveredMoles ?? 0).toFixed(3)} mol
-                </LabeledList.Item>
-                <LabeledList.Item label="Valve">
-                  <Button selected={!!data.deliveryOpen} disabled={!data.tableConnected || !!data.flushPending}
-                    onClick={() => act('toggle_delivery')}>
-                    {data.deliveryOpen ? 'Close delivery valve' : 'Open delivery valve'}
-                  </Button>
-                </LabeledList.Item>
-              </LabeledList>
-              <NoticeBox>Supply is drawn directly from the mixing chamber. Connect patient internals using the operating table.</NoticeBox>
-            </Section>
-            <Section title="Oxygen Flush">
-              <LabeledList>
-                <LabeledList.Item label="Status">{data.flushStatus || 'Standby'}</LabeledList.Item>
-                <LabeledList.Item label="Emergency exhaust">{(data.emergencyExhaust ?? 0).toFixed(3)} mol total</LabeledList.Item>
-                <LabeledList.Item label="Availability">
-                  {data.flushBlockReason || 'Ready'}
-                </LabeledList.Item>
-              </LabeledList>
-              <Button fluid icon="wind" color="good"
-                disabled={!!data.flushPending || !!data.flushBlockReason}
-                onClick={() => act('oxygen_flush')}>
-                Oxygen Flush
-              </Button>
-              {!!data.flushPending && (
-                <Button fluid color="bad" onClick={() => act('cancel_flush')}>
-                  Cancel flush (leave delivery closed)
-                </Button>
-              )}
-              <NoticeBox>Closes all inlets, empties the mixing chamber into the scrub chamber, then opens the oxygen inlet. Delivery is isolated until the requested pressure is available.</NoticeBox>
-            </Section>
+            <Section title="Gas recovery"><Box>{data.scrubStatus} · {pressure(data.scrubPressure)}</Box><Box color="label">{mixture(data.scrubComposition)}</Box></Section>
           </Stack.Item>
         </Stack>
+        <Section title="Circuit details" buttons={<Button icon={details ? 'chevron-up' : 'chevron-down'} onClick={() => setDetails(!details)}>{details ? 'Hide' : 'Show'}</Button>}>
+          {details && <LabeledList>
+            <LabeledList.Item label="Mixing chamber">{data.chamberVolume ?? 20} L / {pressure(data.chamberLimit ?? 400)} · {quantity(data.reservoirMoles)} · {data.reservoirTemperature?.toFixed(1) ?? '-'} K</LabeledList.Item>
+            <LabeledList.Item label="Mixture quantities">{data.composition?.map(g => `${g.name}: ${quantity(g.moles)}`).join(' · ') || 'Empty'}</LabeledList.Item>
+            <LabeledList.Item label="Recovery chamber">{data.scrubVolume ?? 30} L / {pressure(data.chamberLimit ?? 400)}</LabeledList.Item>
+            <LabeledList.Item label="Recovery contents">{data.scrubComposition?.map(g => `${g.name}: ${quantity(g.moles)}`).join(' · ') || 'Empty'}</LabeledList.Item>
+            <LabeledList.Item label="Bypass limit">{data.bypassRate?.toFixed(2) ?? '-'} mol/cycle</LabeledList.Item>
+            <LabeledList.Item label="Recent gas delivery">{quantity(data.deliveredMoles)}</LabeledList.Item>
+            <LabeledList.Item label="Exhalation recovered">{quantity(data.exhaledCollected)}</LabeledList.Item>
+            <LabeledList.Item label="Exhalation vented">{quantity(data.exhaledOverflow)}</LabeledList.Item>
+            <LabeledList.Item label="Emergency exhaust">{quantity(data.emergencyExhaust)}</LabeledList.Item>
+          </LabeledList>}
+        </Section>
       </Window.Content>
     </Window>
   );

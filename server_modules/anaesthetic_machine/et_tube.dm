@@ -7,7 +7,39 @@
 	slot = ORGAN_SLOT_BREATHING_TUBE
 	w_class = WEIGHT_CLASS_TINY
 	organ_flags = NONE
+	item_flags = NO_BLOOD_ON_ITEM
 	visual = FALSE
+
+/obj/item/organ/et_tube/proc/patient_awake(mob/living/carbon/patient)
+	return patient && patient.stat != DEAD && !HAS_TRAIT(patient, TRAIT_KNOCKEDOUT) && patient.AmountSleeping() <= 0
+
+/obj/item/organ/et_tube/proc/airway_obstructed(mob/living/carbon/patient)
+	return patient && (patient.get_item_by_slot(ITEM_SLOT_MASK) || patient.is_mouth_covered())
+
+/obj/item/organ/et_tube/Insert(mob/living/carbon/receiver, special = FALSE, movement_flags)
+	if(patient_awake(receiver) || airway_obstructed(receiver))
+		return FALSE
+	return ..()
+
+/obj/item/organ/et_tube/on_life(seconds_per_tick)
+	. = ..()
+	var/mob/living/carbon/patient = owner
+	if(!patient_awake(patient))
+		return
+	// Defer removal until the native organ iteration has finished.
+	INVOKE_ASYNC(src, PROC_REF(expel_if_awake), patient)
+
+/obj/item/organ/et_tube/proc/expel_if_awake(mob/living/carbon/patient)
+	if(QDELETED(src) || QDELETED(patient) || owner != patient || !patient_awake(patient))
+		return
+	Remove(patient)
+	forceMove(get_turf(patient))
+	// Traumatic self-extubation damages the head (mouth/throat).
+	patient.apply_damage(10, BRUTE, BODY_ZONE_HEAD)
+	var/blood_color = get_color_from_blood_list(blood_dna_info)
+	if(blood_color)
+		AddElement(/datum/element/decal/blood, _color = blood_color)
+	patient.visible_message(span_warning("[patient] pulls out [src], injuring their throat!"), span_warning("You pull the tube out of your throat, painfully injuring yourself!"))
 
 /obj/item/organ/et_tube/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
 	var/mob/living/carbon/patient = interacting_with
@@ -15,10 +47,22 @@
 		return ..()
 	if(owner || patient.get_organ_slot(slot) || !patient.get_bodypart(BODY_ZONE_HEAD) || !user.Adjacent(patient))
 		return ITEM_INTERACT_BLOCKING
+	if(patient_awake(patient))
+		to_chat(user, span_warning("[patient] must be unconscious before you can insert [src]."))
+		return ITEM_INTERACT_BLOCKING
+	if(airway_obstructed(patient))
+		to_chat(user, span_warning("Remove [patient]'s mask or mouth covering before inserting [src]."))
+		return ITEM_INTERACT_BLOCKING
 	to_chat(user, span_notice("You begin inserting [src] into [patient]."))
 	if(!do_after(user, 3 SECONDS, target = patient))
 		return ITEM_INTERACT_BLOCKING
 	if(QDELETED(src) || QDELETED(patient) || owner || patient.get_organ_slot(slot) || !patient.get_bodypart(BODY_ZONE_HEAD) || !user.Adjacent(patient) || loc != user)
+		return ITEM_INTERACT_BLOCKING
+	if(patient_awake(patient))
+		to_chat(user, span_warning("[patient] has regained consciousness."))
+		return ITEM_INTERACT_BLOCKING
+	if(airway_obstructed(patient))
+		to_chat(user, span_warning("Remove [patient]'s mask or mouth covering before inserting [src]."))
 		return ITEM_INTERACT_BLOCKING
 	if(!user.temporarilyRemoveItemFromInventory(src))
 		return ITEM_INTERACT_BLOCKING

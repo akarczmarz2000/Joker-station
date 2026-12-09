@@ -313,7 +313,27 @@
 	data["flushPending"] = oxygen_flush_pending
 	data["flushStatus"] = flush_status
 	data["flushBlockReason"] = flush_block_reason()
+	// JOKER-STATION: read passive samples only; never process exposure from UI.
+	if(!patient_connected())
+		return data
+	var/mob/living/carbon/patient = linked_table.patient
+	data["consciousness"] = patient.stat == DEAD ? "Dead" : (patient.AmountSleeping() > 0 ? "Asleep" : (HAS_TRAIT(patient, TRAIT_KNOCKEDOUT) ? "Unconscious" : "Conscious"))
+	var/obj/item/organ/lungs/lungs = patient.get_organ_slot(ORGAN_SLOT_LUNGS)
+	if(!lungs || isnull(lungs.joker_monitor_time) || world.time - lungs.joker_monitor_time > 10 SECONDS)
+		return data
+	data["sample_valid"] = TRUE
+	data["inspired_n2o"] = lungs.joker_monitor_inspired_n2o
+	data["inspired_o2"] = lungs.joker_monitor_inspired_o2
+	data["expired_n2o"] = lungs.joker_monitor_expired_n2o
+	data["expired_o2"] = lungs.joker_monitor_expired_o2
+	data["expired_co2"] = lungs.joker_monitor_expired_co2
+	if(!isnull(patient.joker_drug_resistance))
+		data["mac"] = patient.joker_gas_mac(/datum/gas/nitrous_oxide, lungs.joker_monitor_inspired_n2o)
+	if(!isnull(lungs.joker_monitor_previous_time) && lungs.joker_monitor_time > lungs.joker_monitor_previous_time)
+		data["respiratory_rate"] = (60 SECONDS) / (lungs.joker_monitor_time - lungs.joker_monitor_previous_time)
 	return data
+	// END JOKER-STATION.
+
 
 /obj/machinery/anaesthetic_machine/proc/describe_gases(datum/gas_mixture/air)
 	var/list/composition = list()
@@ -851,7 +871,9 @@
 /datum/anaesthetist_controls/ui_data(mob/user)
 	if(!machine || QDELETED(machine))
 		return list()
-	return list("mixing" = machine.circulation_rate, "bypass" = machine.bypass_setting, "delivery" = machine.delivery_percent, "exhalation" = machine.exhalation_percent, "recovery" = machine.recovery_rate, "waste" = machine.waste_rate, "flush" = machine.oxygen_flush_pending, "pressure" = machine.effective_delivery_pressure(), "delivered" = machine.last_delivery_moles, "collected" = machine.exhaled_collected, "overflow" = machine.exhaled_overflow)
+	var/list/data = list("mixing" = machine.circulation_rate, "bypass" = machine.bypass_setting, "delivery" = machine.delivery_percent, "exhalation" = machine.exhalation_percent, "recovery" = machine.recovery_rate, "waste" = machine.waste_rate, "flush" = machine.oxygen_flush_pending, "pressure" = machine.effective_delivery_pressure(), "delivered" = machine.last_delivery_moles, "collected" = machine.exhaled_collected, "overflow" = machine.exhaled_overflow)
+	return data
+
 
 /datum/anaesthetist_controls/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -890,3 +912,25 @@
 	machine.debug_trace("Advanced settings updated: [action]", ui.user)
 	SStgui.update_uis(machine)
 	return TRUE
+
+// JOKER-STATION: passive breath monitoring, no pharmacological side effects.
+/obj/item/organ/lungs
+	var/joker_monitor_time = null
+	var/joker_monitor_previous_time = null
+	var/joker_monitor_inspired_n2o = 0
+	var/joker_monitor_inspired_o2 = 0
+	var/joker_monitor_expired_n2o = 0
+	var/joker_monitor_expired_o2 = 0
+	var/joker_monitor_expired_co2 = 0
+// END JOKER-STATION.
+
+/obj/item/organ/lungs/proc/joker_sample_inspired_breath(datum/gas_mixture/breath)
+	joker_monitor_inspired_n2o = breath.get_breath_partial_pressure(breath.moles[/datum/gas/nitrous_oxide] || 0)
+	joker_monitor_inspired_o2 = breath.get_breath_partial_pressure(breath.moles[/datum/gas/oxygen] || 0)
+
+/obj/item/organ/lungs/proc/joker_sample_expired_breath(datum/gas_mixture/breath)
+	joker_monitor_expired_n2o = breath.get_breath_partial_pressure(breath.moles[/datum/gas/nitrous_oxide] || 0)
+	joker_monitor_expired_o2 = breath.get_breath_partial_pressure(breath.moles[/datum/gas/oxygen] || 0)
+	joker_monitor_expired_co2 = breath.get_breath_partial_pressure(breath.moles[/datum/gas/carbon_dioxide] || 0)
+	joker_monitor_previous_time = joker_monitor_time
+	joker_monitor_time = world.time

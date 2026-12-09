@@ -116,6 +116,13 @@
 		reagent.metabolizing = TRUE
 		reagent.on_mob_metabolize(owner)
 
+	// JOKER-STATION: adjust drug effects independently of physical metabolism.
+	var/effect_ratio = metabolization_ratio
+	if(!dead)
+		if(metabolized_volume > 0 && !(tick_return & COMSIG_MOB_STOP_REAGENT_METABOLISM))
+			owner.joker_process_drug_exposure(reagent, seconds_per_tick, min(metabolized_volume, reagent.volume))
+		effect_ratio *= owner.joker_drug_effect_multiplier(reagent)
+	// END JOKER-STATION.
 	var/need_mob_update = FALSE
 	if(reagents_metabolized)
 		reagents_metabolized[reagent.type] = metabolization_ratio
@@ -131,10 +138,10 @@
 			owner.mind?.add_addiction_points(addiction, addiction_type::addiction_gain_threshold / (threshold / metabolized_volume))
 
 		if(reagent.overdosed)
-			need_mob_update += reagent.overdose_process(owner, seconds_per_tick, metabolization_ratio)
+			need_mob_update += reagent.overdose_process(owner, seconds_per_tick, effect_ratio) // JOKER-STATION: pharmacodynamics
 
 	reagent.current_cycle++
-	need_mob_update += reagent.on_mob_life(owner, seconds_per_tick, metabolization_ratio)
+	need_mob_update += reagent.on_mob_life(owner, seconds_per_tick, effect_ratio) // JOKER-STATION: pharmacodynamics
 	SEND_SIGNAL(reagent, COMSIG_REAGENT_ON_LIFE, owner, seconds_per_tick, metabolization_ratio)
 
 	if(dead && !QDELETED(owner) && !QDELETED(reagent))

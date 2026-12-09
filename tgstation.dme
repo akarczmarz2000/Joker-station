@@ -7254,4 +7254,7 @@
 #include "server_modules\cryo_out\cryo_out_bed.dm"
 #include "server_modules\cryo_out\cryo_out_rejoin.dm"
 #include "server_modules\job_whitelist\job_whitelist.dm"
+#include "server_modules\pharmacology\drug_tolerance.dm"
+#include "server_modules\pharmacology\drug_toxicity.dm"
+#include "server_modules\pharmacology\pharmacology.dm"
 // END_INCLUDE

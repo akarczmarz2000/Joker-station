@@ -548,7 +548,9 @@
 		breather.Unconscious(6 SECONDS)
 	// Enough to make the mob sleep.
 	if(n2o_pp > n2o_sleep_min)
-		breather.Sleeping(min(breather.AmountSleeping() + 100, 200))
+		// JOKER-STATION: patient-specific anaesthetic sleep reserve.
+		breather.joker_n2o_build_sleep()
+		// END JOKER-STATION.
 
 /// N2O side-effects. "Too much N2O!"
 /obj/item/organ/lungs/proc/safe_n2o(mob/living/carbon/breather, datum/gas_mixture/breath, old_n2o_pp)
@@ -689,6 +691,11 @@
 	for(var/gas_id, amount in breath_moles)
 		partial_pressures[gas_id] = breath.get_breath_partial_pressure(amount * received_pressure_mult)
 
+	// JOKER-STATION: inspired breath monitoring hook.
+	joker_sample_inspired_breath(breath)
+	breather.joker_n2o_sample(src, partial_pressures[/datum/gas/nitrous_oxide] || 0, partial_pressures[/datum/gas/oxygen] || 0)
+	// END JOKER-STATION.
+
 	// Treat gas as other types of gas
 	for(var/list/conversion_packet in treat_as)
 		var/read_from = conversion_packet[BREATH_RELATIONSHIP_INITIAL_GAS]
@@ -713,7 +720,10 @@
 		if(!when_present)
 			continue
 
-		var/reaction = call(src, when_present)(breather, breath, partial_pressures[gas_id], last_partial_pressures[gas_id])
+		// JOKER-STATION: scale pharmacological callback inputs only, never the breath itself.
+		var/joker_gas_multiplier = breather.joker_gas_effect_multiplier(gas_id, partial_pressures[gas_id], last_partial_pressures[gas_id] || 0, src)
+		var/reaction = call(src, when_present)(breather, breath, partial_pressures[gas_id] * joker_gas_multiplier, (last_partial_pressures[gas_id] || 0) * joker_gas_multiplier)
+		// END JOKER-STATION.
 		if(reaction == BREATH_LOST)
 			var/on_lose = breath_lost[gas_id]
 			if(on_lose)
@@ -747,6 +757,13 @@
 		// Resets immutable gas_mixture to empty.
 		breath_out.garbage_collect()
 
+	// JOKER-STATION: recovery oxygenation penalty after native gas processing.
+	breather.joker_n2o_recovery_breath(src, partial_pressures[/datum/gas/oxygen] || 0)
+	// END JOKER-STATION.
+
+	// JOKER-STATION: expired breath monitoring hook.
+	joker_sample_expired_breath(breath)
+	// END JOKER-STATION.
 	breath.garbage_collect()
 	// Returning FALSE indicates the breath failed.
 	if(!breather.failed_last_breath)

@@ -43,6 +43,9 @@
 
 // Start of a breath chain, calls [carbon/proc/breathe()]
 /mob/living/carbon/handle_breathing(seconds_per_tick)
+	// JOKER-STATION: update toxicity even between breaths.
+	joker_n2o_tick(seconds_per_tick)
+	// END JOKER-STATION.
 	var/next_breath = 4
 	var/obj/item/organ/lungs/L = get_organ_slot(ORGAN_SLOT_LUNGS)
 	var/obj/item/organ/heart/H = get_organ_slot(ORGAN_SLOT_HEART)
@@ -54,6 +57,10 @@
 			next_breath--
 
 	if((SSmobs.times_fired % next_breath) == 0 || failed_last_breath)
+		// JOKER-STATION: suppress actual breaths, not just monitor readings.
+		if(joker_n2o_skip_breath())
+			return
+		// END JOKER-STATION.
 		breathe(seconds_per_tick) //Breathe per 4 ticks if healthy, down to 2 if our lungs or heart are damaged, unless suffocating
 		if(failed_last_breath)
 			add_mood_event("suffocation", /datum/mood_event/suffocation)
@@ -532,12 +539,12 @@
  */
 /mob/living/carbon/proc/get_heart_blood_regeneration_multiplier()
 	if(!needs_heart())
-		return 1
+		return joker_n2o_blood_multiplier()
 	var/obj/item/organ/heart/heart = get_organ_slot(ORGAN_SLOT_HEART)
 	if(isnull(heart))
 		return 0
 
-	return heart.get_blood_regeneration_multiplier()
+	return heart.get_blood_regeneration_multiplier() * joker_n2o_blood_multiplier()
 
 /**
  * Handles calling metabolization for dead people.

@@ -15,10 +15,10 @@ const controls: { key: Rate; label: string; percent?: boolean }[] = [
 export const AnaesthetistMode = () => {
   const { act, data } = useBackend<Data>();
   return (
-    <Window title="Anaesthetist Mode" width={480} height={480}>
+    <Window title="Anaesthetist Mode" width={480} height={400}>
       <Window.Content scrollable>
         {!!data.flush && <NoticeBox>Oxygen flush active. Rate settings locked.</NoticeBox>}
-        <Section title="Advanced flow controls" buttons={<Button disabled={!!data.flush} onClick={() => act('reset')}>Restore defaults</Button>}>
+        <Section title="Flow regulation" buttons={<Button disabled={!!data.flush} onClick={() => act('reset')}>Restore defaults</Button>}>
           <LabeledList>
             {controls.map(({ key, label, percent }) => (
               <LabeledList.Item key={key} label={label}>
@@ -27,12 +27,12 @@ export const AnaesthetistMode = () => {
             ))}
           </LabeledList>
         </Section>
-        <Section title="Live readings">
+        <Section title="Circuit measurements">
           <LabeledList>
-            <LabeledList.Item label="Effective pressure">{(data.pressure ?? 0).toFixed(1)} kPa</LabeledList.Item>
-            <LabeledList.Item label="Delivered last cycle">{(data.delivered ?? 0).toFixed(3)} mol</LabeledList.Item>
+            <LabeledList.Item label="Available pressure">{(data.pressure ?? 0).toFixed(1)} kPa</LabeledList.Item>
+            <LabeledList.Item label="Recent gas delivery">{(data.delivered ?? 0).toFixed(3)} mol</LabeledList.Item>
             <LabeledList.Item label="Exhalation collected (total)">{(data.collected ?? 0).toFixed(3)} mol</LabeledList.Item>
-            <LabeledList.Item label="Exhalation overflow (total)">{(data.overflow ?? 0).toFixed(3)} mol</LabeledList.Item>
+            <LabeledList.Item label="Exhalation vented (total)">{(data.overflow ?? 0).toFixed(3)} mol</LabeledList.Item>
           </LabeledList>
         </Section>
       </Window.Content>
